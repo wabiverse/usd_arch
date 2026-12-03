@@ -14,6 +14,7 @@
 /// options to be used outside lib/arch.
 
 #include "pxr/pxrns.h"
+#include "Arch/api.h"
 #include "Arch/export.h"
 
 #include <memory>
@@ -298,8 +299,6 @@ struct Arch_ConstructorEntry {
         static void _name()
 
 #elif defined(ARCH_OS_WINDOWS)
-    
-#    include "Arch/api.h"
     
 // Entry for a constructor/destructor in the custom section.
     __declspec(align(16))

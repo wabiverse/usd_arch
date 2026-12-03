@@ -4,6 +4,8 @@
 // Licensed under the terms set forth in the LICENSE.txt file available at
 // https://openusd.org/license.
 //
+#ifndef PXR_BASE_ARCH_TEST_ARCH_ABI_H
+#define PXR_BASE_ARCH_TEST_ARCH_ABI_H
 
 #include "pxr/pxrns.h"
 #include "Arch/api.h"
@@ -26,3 +28,5 @@ struct ArchAbiDerived : public ArchAbiBase1, public ArchAbiBase2 {
 };
 
 PXR_NAMESPACE_CLOSE_SCOPE
+
+#endif // PXR_BASE_ARCH_TEST_ARCH_ABI_H
