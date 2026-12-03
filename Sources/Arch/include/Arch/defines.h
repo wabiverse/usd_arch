@@ -61,7 +61,8 @@
 // Compiler
 //
 
-#if defined(__clang__)
+// clang on windows follows msvc, its abi, headers and runtime are the same
+#if defined(__clang__) && !defined(_MSC_VER)
 #define ARCH_COMPILER_CLANG
 #define ARCH_COMPILER_CLANG_MAJOR __clang_major__
 #define ARCH_COMPILER_CLANG_MINOR __clang_minor__
@@ -99,7 +100,7 @@
 // See here for more detail about MSVC's preprocessors:
 // https://learn.microsoft.com/en-us/cpp/preprocessor/preprocessor-experimental-overview
 #if defined(ARCH_COMPILER_MSVC)
-    #if !defined(_MSVC_TRADITIONAL) || _MSVC_TRADITIONAL
+    #if !defined(__clang__) && (!defined(_MSVC_TRADITIONAL) || _MSVC_TRADITIONAL)
     #define ARCH_PREPROCESSOR_MSVC_TRADITIONAL
     #endif
 #endif

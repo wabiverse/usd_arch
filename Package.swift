@@ -50,6 +50,7 @@ let package = Package(
         .define("_ALLOW_KEYWORD_MACROS", to: "1", .when(platforms: [.windows])),
         .define("static_assert(_conditional, ...)", to: "", .when(platforms: [.windows])),
         .define("NOMINMAX", .when(platforms: [.windows])),
+        .define("WIN32_LEAN_AND_MEAN", .when(platforms: [.windows])),
       ]
     ),
 
@@ -76,11 +77,14 @@ let package = Package(
         .define("_ALLOW_COMPILER_AND_STL_VERSION_MISMATCH", .when(platforms: [.windows])),
         .define("_ALLOW_KEYWORD_MACROS", to: "1", .when(platforms: [.windows])),
         .define("static_assert(_conditional, ...)", to: "", .when(platforms: [.windows])),
-        .define("ARCH_COMPILER_MSVC", .when(platforms: [.windows])),
         .define("NOMINMAX", .when(platforms: [.windows])),
+        .define("WIN32_LEAN_AND_MEAN", .when(platforms: [.windows])),
       ],
       linkerSettings: [
         .linkedFramework("Foundation", .when(platforms: Arch.OS.apple.platform)),
+        .linkedLibrary("ws2_32", .when(platforms: [.windows])),
+        .linkedLibrary("dbghelp", .when(platforms: [.windows])),
+        .linkedLibrary("advapi32", .when(platforms: [.windows])),
       ]
     ),
   ],
@@ -93,7 +97,7 @@ func usd(_ name: String) -> Package.Dependency
   if let root = ProcessInfo.processInfo.environment["SWIFTUSD_PACKAGES"] {
     return .package(path: "\(root)/\(name)")
   }
-  return .package(url: "https://github.com/wabiverse/\(name).git", exact: "26.11.5")
+  return .package(url: "https://github.com/wabiverse/\(name).git", exact: "26.11.6")
 }
 
 enum Arch
